@@ -9,7 +9,7 @@ const median = values => {
   return x.length%2 ? x[mid] : (x[mid-1]+x[mid])/2;
 };
 const medText = n=>n.toFixed(3).replace(/0$/,'');
-const tint = p=>p.rho<0?'#087669':'#b44620';
+const tint = p=>p.rho<0?'#155d73':'#ad491c';
 const compare = (a,b)=>a.name.localeCompare(b.name,'en');
 const byStrength = (a,b)=>Math.abs(b.rho)-Math.abs(a.rho)||a.se-b.se||compare(a,b);
 
@@ -117,7 +117,7 @@ function start(){
     const same=visible.filter(a=>a!==p&&Math.abs(a.rho)===Math.abs(p.rho)&&a.se===p.se);
     const others=same.map(a=>'<button data-id="'+a.id+'">'+esc(a.name)+'</button>').join(', ');
     $('detail').innerHTML='<p class="category">'+esc(p.category)+'</p><h2>'+esc(p.name)+'</h2>'+
-      '<p>'+esc(p.definition)+'</p><div class="metrics"><div><span>Correlation (ρ)</span><b style="color:'+(p.rho<0?'#65e2ca':'#ffb58d')+'">'+signed(p.rho)+'</b></div>'+
+      '<p>'+esc(p.definition)+'</p><div class="metrics"><div><span>Correlation (ρ)</span><b style="color:'+(p.rho<0?'#c8e1eb':'#ffb58d')+'">'+signed(p.rho)+'</b></div>'+
       '<div><span>Standard error</span><b>'+num(p.se)+'</b></div></div>'+
       '<dl><dt>Actionability</dt><dd>'+p.action+'</dd><dt>Significance</dt><dd>'+p.significance+'</dd></dl>'+
       (others?'<p class="shared">Same chart position as '+others+'</p>':'');
@@ -140,7 +140,7 @@ function start(){
     $('tooltip').hidden=true;
     const svg=$('scatter');
     const result=[];
-    const line=(x,y,x2,y2,c='#dfe6e6',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+    const line=(x,y,x2,y2,c='#dfe6ea',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
     const tick=(x,y,n,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+n+'</text>';
     for(let i=0;i<=6;i++){
       const n=i/10;
@@ -150,7 +150,7 @@ function start(){
       const n=i*.03;
       result.push(line(X(0),Y(n),X(.6),Y(n)),tick(X(0)-9,Y(n)+4,num(n),'end'));
     }
-    result.push(line(X(mx),Y(0),X(mx),Y(.12),'#647a83','5 4'),line(X(0),Y(my),X(.6),Y(my),'#647a83','5 4'));
+    result.push(line(X(mx),Y(0),X(mx),Y(.12),'#587187','5 4'),line(X(0),Y(my),X(.6),Y(my),'#587187','5 4'));
     const spots=new Map();
     for(const p of visible){
       const key=Math.abs(p.rho)+'/'+p.se;
@@ -193,8 +193,8 @@ function start(){
       const ring=(radius,stroke,sw)=>'<circle r="'+radius+'" fill="none" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
       result.push('<g transform="translate('+x+' '+y+')" class="point" data-id="'+p.id+'">',
         '<circle r="'+Math.max(9,r)+'" fill="transparent"/>',
-        items.length>1?ring(r+2,'#59737c',1):'',
-        p===selected?ring(r+5,'#132a37',2):'',
+        items.length>1?ring(r+2,'#587187',1):'',
+        p===selected?ring(r+5,'#182f3b',2):'',
         '<circle class="main" r="'+r+'" fill="'+tint(p)+'" stroke="#fff" stroke-width="1" fill-opacity=".92"/>',
         '<path d="M-3 0H3'+(p.rho>0?'M0 -3V3':'')+'" stroke="white" stroke-width="1.4" pointer-events="none"/></g>');
     }
